@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questionnaire</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #f9fafb;
+      min-height: 100vh;
+      padding: 24px 12px;
+      display: flex;
+      justify-content: center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial;
+      color: #1e3a8a;
+    }
+    .container {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(30,58,138,0.2);
+      box-shadow: 0 8px 30px rgba(30,58,138,0.1);
+      max-width: 1100px;
+      width: 100%;
+      padding: 2rem;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      color: #1e3a8a;
+      text-align: center;
+    }
+    .phq-q {
+      border: 1px solid rgba(30,58,138,0.3);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 1.5rem;
+      background: rgba(255,255,255,0.98);
+    }
+    .phq-q p {
+      font-weight: 500;
+      color: #1e3a8a;
+    }
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: .8rem;
+    }
+    @media (min-width: 640px) {
+      .radio-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .radio-grid label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(30,58,138,0.3);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all .25s;
+    }
+    .radio-grid label:hover {
+      background: rgba(30,58,138,0.05);
+      border-color: rgba(30,58,138,0.7);
+    }
+    input[type="radio"], input[type="checkbox"] {
+      accent-color: #1e40af;
+      transform: scale(1.1);
+    }
+    button {
+      background: #1e40af;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 10px rgba(30,58,138,0.2);
+    }
+    button:hover {
+      background: #1e3a8a;
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <span class="px-2 py-0.5 rounded-full bg-blue-50 text-sm border border-blue-300 text-blue-700 font-medium">
+          Questionnaire
+        </span>
+      </div>
+    </div>
+
+    <h1 class="text-4xl font-bold text-center mb-6 text-blue-800">
+      Impact of Online Learning Environments on Attention and Retention among Students in Bangladesh
+    </h1>
+
+    <form id="surveyForm" action="#" method="post">
+         <!-- A -->
+      <h2 class="section-title">A. জনসংখ্যাগত তথ্য (Demographic Information)</h2>
+
+      <div class="phq-q">
+        <p>১. আপনার বয়স কত? (What is your age?)</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="A1_age" value="10–12"> ১০–১২</label>
+          <label><input type="radio" name="A1_age" value="13–15"> ১৩–১৫</label>
+          <label><input type="radio" name="A1_age" value="16–18"> ১৬–১৮</label>
+          <label><input type="radio" name="A1_age" value="19–22"> ১৯–২২</label>
+          <label><input type="radio" name="A1_age" value="23–25"> ২৩–২৫</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>২. আপনার লিঙ্গ কী? (Gender)</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="A2_gender" value="Male"> পুরুষ</label>
+          <label><input type="radio" name="A2_gender" value="Female"> নারী</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>৩. আপনি কোন শিক্ষার স্তরে পড়াশোনা করছেন?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="A3_education" value="School"> স্কুল</label>
+          <label><input type="radio" name="A3_education" value="College"> কলেজ</label>
+          <label><input type="radio" name="A3_education" value="University"> বিশ্ববিদ্যালয়</label>
+        </div>
+      </div>
+
+      <!-- B -->
+      <h2 class="section-title">B. অনলাইন শিক্ষার ধরন ও পরিবেশ (Online Learning Practices)</h2>
+      <div class="phq-q">
+        <p>৪. আপনি সবচেয়ে বেশি কোন অনলাইন প্ল্যাটফর্ম ব্যবহার করেন?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="B1_platform" value="Google Classroom"> Google Classroom</label>
+          <label><input type="radio" name="B1_platform" value="Zoom"> Zoom</label>
+          <label><input type="radio" name="B1_platform" value="Microsoft Teams"> Microsoft Teams</label>
+          <label><input type="radio" name="B1_platform" value="Coursera"> Coursera</label>
+          <label><input type="radio" name="B1_platform" value="YouTube"> YouTube</label>
+          <label><input type="radio" name="B1_platform" value="Other"> অন্যান্য</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>৫. প্রতিদিন অনলাইন শিক্ষায় কত ঘণ্টা সময় ব্যয় করেন?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="B2_hours" value="Less than 2"> ২ ঘণ্টার কম</label>
+          <label><input type="radio" name="B2_hours" value="2–4"> ২–৪ ঘণ্টা</label>
+          <label><input type="radio" name="B2_hours" value="5–6"> ৫–৬ ঘণ্টা</label>
+          <label><input type="radio" name="B2_hours" value="7–8"> ৭–৮ ঘণ্টা</label>
+          <label><input type="radio" name="B2_hours" value="More than 8"> ৮ ঘণ্টার বেশি</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>৬. ইন্টারনেট সংযোগের মান কেমন?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="B3_internet" value="Very good"> খুবই ভালো</label>
+          <label><input type="radio" name="B3_internet" value="Good"> ভালো</label>
+          <label><input type="radio" name="B3_internet" value="Average"> মাঝারি</label>
+          <label><input type="radio" name="B3_internet" value="Poor"> খারাপ</label>
+          <label><input type="radio" name="B3_internet" value="Very poor"> খুবই খারাপ</label>
+        </div>
+      </div>
+
+      <!-- C -->
+      <h2 class="section-title">C. মনোযোগ ও অংশগ্রহণ (Attention & Engagement)</h2>
+      <div class="phq-q">
+        <p>৭. আপনি কতটা মনোযোগী থাকেন?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="C1_focus" value="Extremely"> অত্যন্ত</label>
+          <label><input type="radio" name="C1_focus" value="Quite"> যথেষ্ট</label>
+          <label><input type="radio" name="C1_focus" value="Moderate"> মাঝারি</label>
+          <label><input type="radio" name="C1_focus" value="Slightly"> অল্প</label>
+          <label><input type="radio" name="C1_focus" value="Not"> একদম না</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>৮. আপনার ক্লাস কতটা আকর্ষণীয়?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="C2_engaging" value="Extremely"> অত্যন্ত</label>
+          <label><input type="radio" name="C2_engaging" value="Quite"> বেশ</label>
+          <label><input type="radio" name="C2_engaging" value="Moderate"> মাঝারি</label>
+          <label><input type="radio" name="C2_engaging" value="Slight"> সামান্য</label>
+          <label><input type="radio" name="C2_engaging" value="Not"> একদম না</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>৯. কোন বিষয় আপনাকে সবচেয়ে বেশি বিভ্রান্ত করে?</p>
+        <div class="radio-grid">
+          <label><input type="checkbox" name="C3_distract[]" value="Mobile"> মোবাইল নোটিফিকেশন</label>
+          <label><input type="checkbox" name="C3_distract[]" value="Social"> সোশ্যাল মিডিয়া</label>
+          <label><input type="checkbox" name="C3_distract[]" value="Noise"> বাড়ির শব্দ</label>
+          <label><input type="checkbox" name="C3_distract[]" value="Internet"> ইন্টারনেট সমস্যা</label>
+          <label><input type="checkbox" name="C3_distract[]" value="Other"> অন্যান্য</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>১০. অনলাইন ক্লাসে অংশগ্রহণে আপনার প্রেরণার মাত্রা?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="C4_motivation" value="Extremely"> অত্যন্ত উৎসাহী</label>
+          <label><input type="radio" name="C4_motivation" value="Quite"> যথেষ্ট</label>
+          <label><input type="radio" name="C4_motivation" value="Moderate"> মাঝারি</label>
+          <label><input type="radio" name="C4_motivation" value="Slightly"> অল্প</label>
+          <label><input type="radio" name="C4_motivation" value="Not"> একদম নয়</label>
+        </div>
+      </div>
+
+      <!-- D -->
+      <h2 class="section-title">D. শেখা ধরে রাখার ক্ষমতা (Retention)</h2>
+      <div class="phq-q">
+        <p>১১. শেখা বিষয় কতটা মনে রাখতে পারেন?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="D1_remember" value="All"> সম্পূর্ণ</label>
+          <label><input type="radio" name="D1_remember" value="Most"> বেশিরভাগ</label>
+          <label><input type="radio" name="D1_remember" value="Some"> কিছুটা</label>
+          <label><input type="radio" name="D1_remember" value="Little"> অল্প</label>
+          <label><input type="radio" name="D1_remember" value="None"> একদম না</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>১২. শেখা বিষয় প্রয়োগে আত্মবিশ্বাসের মাত্রা?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="D2_confidence" value="Extremely"> অত্যন্ত</label>
+          <label><input type="radio" name="D2_confidence" value="Quite"> যথেষ্ট</label>
+          <label><input type="radio" name="D2_confidence" value="Moderate"> মাঝারি</label>
+          <label><input type="radio" name="D2_confidence" value="Slight"> অল্প</label>
+          <label><input type="radio" name="D2_confidence" value="None"> একদম নয়</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>১৩. রেকর্ড করা ক্লাস কতবার দেখেন?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="D3_review" value="Always"> সবসময়</label>
+          <label><input type="radio" name="D3_review" value="Often"> প্রায়ই</label>
+          <label><input type="radio" name="D3_review" value="Sometimes"> মাঝে মাঝে</label>
+          <label><input type="radio" name="D3_review" value="Rarely"> খুব কম</label>
+          <label><input type="radio" name="D3_review" value="Never"> কখনও না</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>১৪. অনলাইন কুইজ শেখা মনে রাখতে কতটা কার্যকর?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="D4_effective" value="Extremely"> অত্যন্ত</label>
+          <label><input type="radio" name="D4_effective" value="Quite"> যথেষ্ট</label>
+          <label><input type="radio" name="D4_effective" value="Moderate"> মাঝারি</label>
+          <label><input type="radio" name="D4_effective" value="Slight"> সামান্য</label>
+          <label><input type="radio" name="D4_effective" value="Not"> একদম না</label>
+        </div>
+      </div>
+
+      <!-- E -->
+      <h2 class="section-title">E. সুবিধা ও অসুবিধা (Advantages & Disadvantages)</h2>
+      <div class="phq-q">
+        <p>১৫. অনলাইন শিক্ষার সুবিধা কী?</p>
+        <div class="radio-grid">
+          <label><input type="checkbox" name="E1_advantage[]" value="Flexible"> সময় অনুযায়ী শেখা</label>
+          <label><input type="checkbox" name="E1_advantage[]" value="Own pace"> নিজের গতিতে শেখা</label>
+          <label><input type="checkbox" name="E1_advantage[]" value="Video"> ভিডিও কনটেন্ট</label>
+          <label><input type="checkbox" name="E1_advantage[]" value="Recorded"> রেকর্ড ক্লাস</label>
+          <label><input type="checkbox" name="E1_advantage[]" value="Travel"> যাতায়াত কম</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>১৬. অনলাইন শিক্ষার অসুবিধা কী?</p>
+        <div class="radio-grid">
+          <label><input type="checkbox" name="E2_disadvantage[]" value="Focus loss"> মনোযোগ হারানো</label>
+          <label><input type="checkbox" name="E2_disadvantage[]" value="Internet"> ইন্টারনেট সমস্যা</label>
+          <label><input type="checkbox" name="E2_disadvantage[]" value="Communication"> যোগাযোগের অভাব</label>
+          <label><input type="checkbox" name="E2_disadvantage[]" value="Eye strain"> চোখের ক্লান্তি</label>
+          <label><input type="checkbox" name="E2_disadvantage[]" value="Memory"> মনে রাখতে কষ্ট</label>
+        </div>
+      </div>
+
+      <div class="phq-q">
+        <p>১৭. অনলাইন শিক্ষার অভিজ্ঞতায় আপনি কতটা সন্তুষ্ট?</p>
+        <div class="radio-grid">
+          <label><input type="radio" name="E3_satisfaction" value="Extremely satisfied"> অত্যন্ত সন্তুষ্ট</label>
+          <label><input type="radio" name="E3_satisfaction" value="Satisfied"> সন্তুষ্ট</label>
+          <label><input type="radio" name="E3_satisfaction" value="Moderate"> মোটামুটি</label>
+          <label><input type="radio" name="E3_satisfaction" value="Dissatisfied"> অসন্তুষ্ট</label>
+          <label><input type="radio" name="E3_satisfaction" value="Extremely dissatisfied"> অত্যন্ত অসন্তুষ্ট</label>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center mt-10">
+        <button
+          id="submitBtn"
+          type="submit"
+          class="bg-blue-700 hover:bg-blue-800 text-white font-semibold text-lg px-8 py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+        >
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+
+<script>
+  const form = document.getElementById("surveyForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOXA327RVY9qcAIMpsSwarbqQ3rVYGMf4a-wzKDbhwI-n61zFXZJyfqkidC88iD6zoiA/exec";
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const requiredGroups = [
+      "A1_age","A2_gender","A3_education","B1_platform","B2_hours","B3_internet",
+      "C1_focus","C2_engaging","C4_motivation","D1_remember","D2_confidence",
+      "D3_review","D4_effective","E3_satisfaction"
+    ];
+    const checkboxGroups = ["C3_distract[]","E1_advantage[]","E2_disadvantage[]"];
+
+    // Validation
+    for (let group of requiredGroups) {
+      const inputs = document.querySelectorAll(`[name='${group}']`);
+      if (![...inputs].some(i => i.checked)) {
+        inputs[0].closest(".phq-q").scrollIntoView({ behavior: "smooth", block: "center" });
+        alert("Please answer all required questions before submitting.");
+        return;
+      }
+    }
+
+    for (let group of checkboxGroups) {
+      const boxes = document.querySelectorAll(`[name='${group}']`);
+      if (![...boxes].some(b => b.checked)) {
+        boxes[0].closest(".phq-q").scrollIntoView({ behavior: "smooth", block: "center" });
+        alert("Please select at least one option in all checkbox questions.");
+        return;
+      }
+    }
+
+    // Merge checkbox values
+    checkboxGroups.forEach(group => {
+      const boxes = document.querySelectorAll(`[name='${group}']`);
+      const selected = [...boxes].filter(b => b.checked).map(b => b.value);
+      const merged = selected.join(", ");
+      const baseName = group.replace("[]", "");
+      const hidden = document.createElement("input");
+      hidden.type = "hidden";
+      hidden.name = baseName;
+      hidden.value = merged;
+      form.appendChild(hidden);
+    });
+
+    // Button feedback
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+
+    try {
+      const response = await fetch(SCRIPT_URL, { method: "POST", body: new FormData(form) });
+      const result = await response.json();
+
+      if (result.result === "success") {
+        submitBtn.textContent = "Submitted";
+        submitBtn.classList.remove("bg-blue-700", "hover:bg-blue-800");
+        submitBtn.classList.add("bg-green-700");
+
+        // Redirect to thankyou.html after 1.5 seconds
+        setTimeout(() => {
+          window.location.href = "thankyou.html";
+        }, 1500);
+      } else {
+        alert("Error saving response: " + result.message);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit";
+      }
+    } catch (err) {
+      alert("Network error: " + err.message);
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit";
+    }
+  });
+</script>
+
+
+</body>
+</html>

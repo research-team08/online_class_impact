@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You | Insightify Research</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #f9fafb;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 12px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial;
+      color: #1e3a8a;
+    }
+
+    .thankyou-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      border: 1px solid rgba(30, 58, 138, 0.2);
+      box-shadow: 0 8px 30px rgba(30, 58, 138, 0.1);
+      max-width: 600px;
+      width: 100%;
+      padding: 2.5rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 0.7s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #1e40af;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      color: #1e3a8a;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: #1e40af;
+      margin: 1rem auto 1.5rem;
+      border-radius: 2px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      background: #1e40af;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+    }
+
+    .btn:hover {
+      background: #1e3a8a;
+      transform: scale(1.03);
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 1.75rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="thankyou-container">
+    <h1>Thank You!</h1>
+    <div class="divider"></div>
+
+    <p>
+      আপনার অংশগ্রহণের জন্য আন্তরিক ধন্যবাদ।  
+      আপনার মূল্যবান তথ্য আমাদের গবেষণায় গুরুত্বপূর্ণ অবদান রাখবে।  
+      <br />
+      <span class="font-medium text-blue-700">
+        (Thank you for completing the questionnaire.  
+        Your responses will help our study on online learning environments and attention.)
+      </span>
+    </p>
+
+    <div class="button-group">
+      <a href="index.html" class="btn">Fill Again</a>
+    </div>
+
+    <p class="footer-note">
+      © 2025 Research Team
+    </p>
+  </div>
+</body>
+</html>
